@@ -1,0 +1,26 @@
+# Arquivos e caches
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+
+# Ambiente
+.venv/
+venv/
+.env
+.env.*
+
+# Sistema operacional
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editores
+.vscode/
+.idea/
+*.swp
+
+# Segredos e configs locais (nunca versionar)
+secrets.*
+*.local
+config.local.*

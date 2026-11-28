@@ -1,0 +1,5 @@
+data,tipo,categoria,descricao,valor
+2026-11-02,entrada,serviço,Corte + barba,80.00
+2026-11-03,saida,material,Compressor de barba,120.00
+2026-11-05,entrada,serviço,Instalação de tomada,150.00
+2026-11-06,saida,transporte,Combustível,40.00

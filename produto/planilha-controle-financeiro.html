@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OrçamentoCerto — Planilha de Controle Financeiro</title>
+  <style>
+    :root { --brand:#0f766e; --ink:#14201f; --muted:#4b5a58; --border:#d9dedd; --bg:#f7f7f5; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family: system-ui, "Segoe UI", Roboto, Arial, sans-serif; color:var(--ink); background:var(--bg); line-height:1.5; }
+    .wrap { max-width: 900px; margin: 0 auto; padding: 1.5rem; }
+    h1 { font-size: 1.6rem; margin: 0 0 .3rem; }
+    h2 { font-size: 1.15rem; margin: 2rem 0 .6rem; color: var(--brand); }
+    p.lead { color: var(--muted); margin-top: 0; }
+    .card { background:#fff; border:1px solid var(--border); border-radius:12px; padding:1.2rem; margin-bottom:1rem; }
+    .stats { display:flex; gap:1rem; flex-wrap:wrap; }
+    .stat { flex:1 1 160px; background:var(--bg); border-radius:10px; padding:.8rem 1rem; }
+    .stat .label { color:var(--muted); font-size:.85rem; }
+    .stat .value { font-size:1.4rem; font-weight:700; }
+    .stat.ok .value { color: var(--brand); }
+    table { width:100%; border-collapse: collapse; font-size:.92rem; }
+    caption { text-align:left; color:var(--muted); font-size:.85rem; padding-bottom:.4rem; }
+    th, td { text-align:left; padding:.5rem .6rem; border-bottom:1px solid var(--border); }
+    th { background:#eef3f2; }
+    td.num, th.num { text-align:right; }
+    tfoot td { font-weight:700; }
+    .note { font-size:.82rem; color:var(--muted); }
+    .badge { display:inline-block; background:#e6f4f1; color:var(--brand); border-radius:999px; padding:.15rem .6rem; font-size:.78rem; font-weight:700; }
+    @media print {
+      body { background:#fff; }
+      .card { border:none; padding:0; margin-bottom:1rem; }
+      .wrap { max-width:none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <span class="badge">OrçamentoCerto</span>
+      <h1>Planilha de Controle Financeiro</h1>
+      <p class="lead">Preencha os lançamentos no arquivo <code>.csv</code> que acompanha este kit. Este painel é um resumo visual e imprimível. Os valores abaixo são exemplos ilustrativos — substitua pelos seus.</p>
+    </header>
+
+    <section class="card" aria-label="Resumo do mês">
+      <h2 style="margin-top:0">Resumo do mês</h2>
+      <div class="stats">
+        <div class="stat"><div class="label">Entradas</div><div class="value">R$ 4.820,00</div></div>
+        <div class="stat"><div class="label">Saídas</div><div class="value">R$ 1.960,00</div></div>
+        <div class="stat ok"><div class="label">Sobra</div><div class="value">R$ 2.860,00</div></div>
+      </div>
+      <p class="note">Sobra = Entradas − Saídas. Registre tudo no mesmo dia para o número ser confiável.</p>
+    </section>
+
+    <section class="card">
+      <h2 style="margin-top:0">Lançamentos (exemplo)</h2>
+      <table>
+        <caption>Modelo de preenchimento — copie a estrutura para o seu CSV.</caption>
+        <thead>
+          <tr><th>Data</th><th>Tipo</th><th>Categoria</th><th>Descrição</th><th class="num">Valor</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>2026-11-02</td><td>entrada</td><td>serviço</td><td>Corte + barba</td><td class="num">80,00</td></tr>
+          <tr><td>2026-11-03</td><td>saída</td><td>material</td><td>Compressor de barba</td><td class="num">120,00</td></tr>
+          <tr><td>2026-11-05</td><td>entrada</td><td>serviço</td><td>Instalação de tomada</td><td class="num">150,00</td></tr>
+          <tr><td>2026-11-06</td><td>saída</td><td>transporte</td><td>Combustível</td><td class="num">40,00</td></tr>
+        </tbody>
+        <tfoot>
+          <tr><td colspan="4">Saldo do período</td><td class="num">70,00</td></tr>
+        </tfoot>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2 style="margin-top:0">Clientes / fiado</h2>
+      <table>
+        <caption>Anote quem deve, quanto e quando. Cobre sem constrangimento: tenha o registro.</caption>
+        <thead>
+          <tr><th>Cliente</th><th>Descrição</th><th class="num">Valor</th><th>Combinado</th><th>Status</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Exemplo</td><td>Serviço</td><td class="num">90,00</td><td>2026-11-10</td><td>em aberto</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2 style="margin-top:0">Precificação sem chute</h2>
+      <table>
+        <caption>Some os custos, aplique a margem e chegue ao preço.</caption>
+        <thead>
+          <tr><th>Item</th><th class="num">Custo (R$)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Material</td><td class="num">20,00</td></tr>
+          <tr><td>Deslocamento</td><td class="num">15,00</td></tr>
+          <tr><td>Horas de trabalho</td><td class="num">60,00</td></tr>
+          <tr><td><strong>Custo total</strong></td><td class="num"><strong>95,00</strong></td></tr>
+          <tr><td>Margem desejada (ex.: 40%)</td><td class="num">38,00</td></tr>
+          <tr><td><strong>Preço sugerido</strong></td><td class="num"><strong>133,00</strong></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <p class="note">OrçamentoCerto — arquivo aberto, editável e imprimível. Sem senha, sem mensalidade.</p>
+  </div>
+</body>
+</html>
